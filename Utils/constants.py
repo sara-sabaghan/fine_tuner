@@ -52,7 +52,7 @@ class AppState:
 
 
 # ---------------------------- automatic constants -------------------------------
-factory_json_path = "/mnt/3462F1F262F1B8A6/sabaghan/fine_tuner/default_data/auto_settings.json"
+factory_json_path = "/default_data/auto_settings.json"
 
 @dataclass
 class FactoryDefaults:

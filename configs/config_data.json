@@ -1,8 +1,8 @@
 {
     "venv_path": null,
     "log_path": "/mnt/3462F1F262F1B8A6/sabaghan/fine_tuner/train_log",
-    "session_path": "/mnt/3462F1F262F1B8A6/sabaghan/fine_tuner/train_log/2025-10-28_11-19-20",
-    "training_mode": "pre_train",
+    "session_path": "/mnt/3462F1F262F1B8A6/sabaghan/fine_tuner/train_log",
+    "training_mode": "from_scratch",
     "fine_tuning_mode": "feature_extract",
     "yolo_size": "n",
     "training_config": {
@@ -14,31 +14,8 @@
         "lr2": 0.001,
         "freeze": 10
     },
-    "dataset_path": "/mnt/3462F1F262F1B8A6/sabaghan/fine_tuner/default_data/dataset",
-    "yaml_path": "/mnt/3462F1F262F1B8A6/sabaghan/fine_tuner/train_log/2025-10-28_11-19-20/dataset.yaml",
-    "model_path": "/mnt/3462F1F262F1B8A6/sabaghan/fine_tuner/default_data/best.pt",
-    "user_classes": [
-        "nakhalesi",
-        "paregi",
-        "kamacid",
-        "bishacid",
-        "emulsion",
-        "kharash",
-        "labehkharab",
-        "dandanareh",
-        "zangzadegi",
-        "soorakh",
-        "takhordegi",
-        "dent",
-        "pliseh",
-        "asarghaltak(navari)",
-        "khisi-varaq",
-        "kasifi",
-        "khatjoosh",
-        "notch",
-        "navarsayeroshan",
-        "namoshakhas",
-        "fly",
-        "nakhalesi(tajamoei)"
-    ]
+    "dataset_path": "",
+    "yaml_path": "",
+    "model_path": null,
+    "user_classes": []
 }

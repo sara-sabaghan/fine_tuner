@@ -166,6 +166,18 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_3.addItem(self.horizontalSpacer_4)
 
+        self.autoRunninglb = QLabel(self.centralwidget)
+        self.autoRunninglb.setObjectName(u"autoRunninglb")
+        self.autoRunninglb.setMinimumSize(QSize(200, 0))
+        self.autoRunninglb.setStyleSheet(u"color: rgb(245, 121, 0);\n"
+"font: 14pt \"Ubuntu\";")
+
+        self.horizontalLayout_3.addWidget(self.autoRunninglb)
+
+        self.horizontalSpacer_8 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+
+        self.horizontalLayout_3.addItem(self.horizontalSpacer_8)
+
         self.btnRunAuto = QPushButton(self.centralwidget)
         self.btnRunAuto.setObjectName(u"btnRunAuto")
         self.btnRunAuto.setMinimumSize(QSize(100, 30))
@@ -300,20 +312,18 @@ class Ui_MainWindow(object):
 
         self.modelLayout.addItem(self.verticalSpacer_2)
 
-        self.pretrainedLayout = QHBoxLayout()
-        self.pretrainedLayout.setObjectName(u"pretrainedLayout")
-        self.lblPretrained = QLabel(self.tabModel)
-        self.lblPretrained.setObjectName(u"lblPretrained")
-
-        self.pretrainedLayout.addWidget(self.lblPretrained)
-
-        self.lePretrainedPath = QLineEdit(self.tabModel)
+        self.groupBox_3 = QGroupBox(self.tabModel)
+        self.groupBox_3.setObjectName(u"groupBox_3")
+        self.groupBox_3.setMinimumSize(QSize(0, 80))
+        self.horizontalLayout_5 = QHBoxLayout(self.groupBox_3)
+        self.horizontalLayout_5.setObjectName(u"horizontalLayout_5")
+        self.lePretrainedPath = QLineEdit(self.groupBox_3)
         self.lePretrainedPath.setObjectName(u"lePretrainedPath")
         self.lePretrainedPath.setReadOnly(True)
 
-        self.pretrainedLayout.addWidget(self.lePretrainedPath)
+        self.horizontalLayout_5.addWidget(self.lePretrainedPath)
 
-        self.btnBrowsePretrained = QToolButton(self.tabModel)
+        self.btnBrowsePretrained = QToolButton(self.groupBox_3)
         self.btnBrowsePretrained.setObjectName(u"btnBrowsePretrained")
         self.btnBrowsePretrained.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.btnBrowsePretrained.setStyleSheet(u"QPushButton {\n"
@@ -330,10 +340,10 @@ class Ui_MainWindow(object):
 "    color: rgba(0, 0, 0, 0.4);\n"
 "}")
 
-        self.pretrainedLayout.addWidget(self.btnBrowsePretrained)
+        self.horizontalLayout_5.addWidget(self.btnBrowsePretrained)
 
 
-        self.modelLayout.addLayout(self.pretrainedLayout)
+        self.modelLayout.addWidget(self.groupBox_3)
 
         self.gbFT = QGroupBox(self.tabModel)
         self.gbFT.setObjectName(u"gbFT")
@@ -383,32 +393,25 @@ class Ui_MainWindow(object):
         self.datasetForm = QFormLayout()
         self.datasetForm.setObjectName(u"datasetForm")
         self.datasetForm.setLabelAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
-        self.lblDatasetPath = QLabel(self.tabDataset)
-        self.lblDatasetPath.setObjectName(u"lblDatasetPath")
-
-        self.datasetForm.setWidget(0, QFormLayout.LabelRole, self.lblDatasetPath)
-
-        self.datasetPathLayout = QHBoxLayout()
-        self.datasetPathLayout.setObjectName(u"datasetPathLayout")
-        self.leDatasetPath = QLineEdit(self.tabDataset)
+        self.groupBox_2 = QGroupBox(self.tabDataset)
+        self.groupBox_2.setObjectName(u"groupBox_2")
+        self.groupBox_2.setMinimumSize(QSize(0, 80))
+        self.horizontalLayout_4 = QHBoxLayout(self.groupBox_2)
+        self.horizontalLayout_4.setObjectName(u"horizontalLayout_4")
+        self.leDatasetPath = QLineEdit(self.groupBox_2)
         self.leDatasetPath.setObjectName(u"leDatasetPath")
         self.leDatasetPath.setReadOnly(True)
 
-        self.datasetPathLayout.addWidget(self.leDatasetPath)
+        self.horizontalLayout_4.addWidget(self.leDatasetPath)
 
-        self.btnBrowseDataset = QToolButton(self.tabDataset)
+        self.btnBrowseDataset = QToolButton(self.groupBox_2)
         self.btnBrowseDataset.setObjectName(u"btnBrowseDataset")
         self.btnBrowseDataset.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
 
-        self.datasetPathLayout.addWidget(self.btnBrowseDataset)
+        self.horizontalLayout_4.addWidget(self.btnBrowseDataset)
 
 
-        self.datasetForm.setLayout(0, QFormLayout.FieldRole, self.datasetPathLayout)
-
-        self.lblDatasetStats = QLabel(self.tabDataset)
-        self.lblDatasetStats.setObjectName(u"lblDatasetStats")
-
-        self.datasetForm.setWidget(1, QFormLayout.LabelRole, self.lblDatasetStats)
+        self.datasetForm.setWidget(0, QFormLayout.FieldRole, self.groupBox_2)
 
         self.tbDatasetStats = QTextBrowser(self.tabDataset)
         self.tbDatasetStats.setObjectName(u"tbDatasetStats")
@@ -981,7 +984,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.tabPanel.setCurrentIndex(5)
+        self.tabPanel.setCurrentIndex(0)
 
 
         QMetaObject.connectSlotsByName(MainWindow)
@@ -995,6 +998,7 @@ class Ui_MainWindow(object):
         self.minimize_btn.setText("")
         self.maximize_btn.setText("")
         self.close_btn.setText("")
+        self.autoRunninglb.setText("")
         self.btnRunAuto.setText(QCoreApplication.translate("MainWindow", u"Run Auto", None))
         self.btnStopAuto.setText(QCoreApplication.translate("MainWindow", u"Stop Auto", None))
         self.lblTrainScratch.setText(QCoreApplication.translate("MainWindow", u"Train from scratch", None))
@@ -1004,7 +1008,7 @@ class Ui_MainWindow(object):
         self.rbyolox.setText(QCoreApplication.translate("MainWindow", u"YOLOv8x", None))
         self.rbyolom.setText(QCoreApplication.translate("MainWindow", u"YOLOv8m", None))
         self.cbTrainFromScratch.setText("")
-        self.lblPretrained.setText(QCoreApplication.translate("MainWindow", u"Pretrained", None))
+        self.groupBox_3.setTitle(QCoreApplication.translate("MainWindow", u"Pretrained", None))
         self.lePretrainedPath.setPlaceholderText(QCoreApplication.translate("MainWindow", u"e.g. yolov8n.pt", None))
         self.btnBrowsePretrained.setText(QCoreApplication.translate("MainWindow", u"\u2026", None))
         self.gbFT.setTitle(QCoreApplication.translate("MainWindow", u"Fine-Tuning Strategy", None))
@@ -1012,10 +1016,9 @@ class Ui_MainWindow(object):
         self.rbFullFT.setText(QCoreApplication.translate("MainWindow", u"Full Fine-Tuning", None))
         self.rbLayerWise.setText(QCoreApplication.translate("MainWindow", u"Layer-wise FT", None))
         self.tabPanel.setTabText(self.tabPanel.indexOf(self.tabModel), QCoreApplication.translate("MainWindow", u"Model", None))
-        self.lblDatasetPath.setText(QCoreApplication.translate("MainWindow", u"Folder", None))
+        self.groupBox_2.setTitle(QCoreApplication.translate("MainWindow", u"Dataset Path", None))
         self.leDatasetPath.setPlaceholderText(QCoreApplication.translate("MainWindow", u"Select dataset root\u2026", None))
         self.btnBrowseDataset.setText(QCoreApplication.translate("MainWindow", u"\u2026", None))
-        self.lblDatasetStats.setText(QCoreApplication.translate("MainWindow", u"Stats", None))
         self.tabPanel.setTabText(self.tabPanel.indexOf(self.tabDataset), QCoreApplication.translate("MainWindow", u"Dataset", None))
         self.lblYamlPath.setText(QCoreApplication.translate("MainWindow", u"YAML File", None))
         self.leYamlPath.setPlaceholderText(QCoreApplication.translate("MainWindow", u"dataset.yaml", None))

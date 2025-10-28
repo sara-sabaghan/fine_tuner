@@ -137,6 +137,8 @@ class MainWindow(QMainWindow):
 # ------------------------ functions -------------------------------
 # ---------------------- Auto running ------------------------------
     def Stop_auto(self):
+        self.ui.autoRunninglb.setText("")
+
         self.ui.comboPrecision.setEnabled(True)
         self.ui.labelPrecision.setEnabled(True)
         self.ui.groupInt8.setEnabled(True)
@@ -147,13 +149,13 @@ class MainWindow(QMainWindow):
         self.on_click_stop_training()
 
     def Auto_running(self):
+        self.ui.autoRunninglb.setText("Auto Running is in progress!")
         current_file = os.path.abspath(__file__)
         current_dir = os.path.dirname(current_file)
         print("Current directory:", current_dir)
 
         self._auto_mode = True
-        # cfg = get_factory_defaults(current_factory)
-        factory_cfg = FactoryConfig(factory_json_path)
+        factory_cfg = FactoryConfig(current_dir + factory_json_path)
         cfg = factory_cfg.defaults
 
         self._switch_tab_if_running(0)
@@ -381,6 +383,8 @@ class MainWindow(QMainWindow):
             self._append_term(f"Model exported successfully ✅\nPath: {message}\n")
         else:
             self._append_term(f"Export failed / stopped: {message}\n", error=True)
+
+        self.ui.autoRunninglb.setText("")
 # ----------------- End Export ---------------------
 
 # --------------------- Train ----------------------
@@ -967,6 +971,7 @@ class MainWindow(QMainWindow):
             self.config.read_config()
             self.config.state.training_mode = TrainingMode.PRE_TRAIN
             self.config.save_config()
+        show_cmd_preview(self.ds, self.yml, self.model, self.ui.teCommandPreview)
 
     def btnBrowsePretrained_clicked(self, file_path=None):
         if not file_path:
