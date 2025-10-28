@@ -1,0 +1,90 @@
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Byte-compiled / cached
+*.pyc
+*.pdb
+
+# ----- Virtual envs -----
+venv/
+env/
+fine_tuner_env/
+.venv/
+.env/
+.Python
+
+# ----- Distribution / build -----
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ----- IDEs / editors -----
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ----- OS files -----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ----- Logs / temp -----
+*.log
+*.tmp
+*.bak
+*.swp
+*.~lock*
+
+# ----- Data / dataset (don't push big datasets) -----
+data/
+dataset/
+datasets/
+*.csv
+*.tfrecord
+*.npz
+
+# ----- Model weights / checkpoints / artifacts -----
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+weights/
+checkpoints/
+runs/
+results/
+train_log/
+default_data/
+# ----- TensorRT / calibration cache -----
+*.calib
+*.trt
+*.plan
+
+# ----- Python packaging / caches -----
+pip-wheel-metadata/
+*.whl
+.cache/
+__MACOSX/
+
+# ----- Qt / UI / build artifacts -----
+*.ui~
+*.qrc~
+*.moc
+*.pro.user*
+*.qmake.stash
+*.qmake.cache
+
+# ----- Secrets / configs (local only) -----
+.env
+config.json
+settings.json
+secrets.json
+credentials.json
+
+# If you want to keep some specific file, uncomment and adjust:
+# !my_important_file.pt

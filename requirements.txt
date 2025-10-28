@@ -1,0 +1,13 @@
+torch>=2.5.1
+torchvision>=0.20.1
+torchaudio>=2.5.1
+onnx>=1.17.0
+onnxruntime>=1.23.1
+PySide6>=6.8.2
+numpy>=2.0.1
+pycuda>=2023.1          
+tensorrt @ file:///home/dorsa/Downloads/Compressed/TensorRT-10.6.0.26/python/tensorrt-10.6.0-cp311-none-linux_x86_64.whl
+kornia>=0.7.4            
+ultralytics>=8.3.29     
+tqdm>=4.67.0            
+

@@ -1,0 +1,15 @@
+{
+    "files": [
+        "app.py",
+        "UIFiles/assets/assets.qrc",
+        "UIFiles/mainwindow.py",
+        "UIFiles/mainwindow.ui",
+        "main.py",
+        "Utils/json_utils.py",
+        "train.py",
+        "UIFiles/hyperparams_dialog.py",
+        "export_engine.py",
+        "abstract_of_trained_models.py",
+        "Utils/constants.py"
+    ]
+}
