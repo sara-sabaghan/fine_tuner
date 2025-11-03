@@ -18,7 +18,9 @@ from Utils.json_utils import JsonUtils
 from Utils.constants import TrainingMode, FineTuningMode, YoloSize, factory_json_path, FactoryConfig, Precision
 from UIFiles.hyperparams_dialog import HyperparamsDialog
 from export_engine import ExportThread
-from abstract_of_trained_models import TrainedModelsController
+from trained_models_table import TrainedModelsController
+from Utils.logger import logger, append_export_record
+from export_engines_table import ExportTableWidget
 
 
 class MainWindow(QMainWindow):
@@ -56,15 +58,6 @@ class MainWindow(QMainWindow):
         else:
             self.ui.cbTrainFromScratch.setChecked(False)
             self.on_train_from_scratch_checkbox_clicked(0)
-
-        # file_path = self.config.state.model_path
-        # if file_path:
-        #     if Path(file_path).is_file() and file_path.endswith(".pt"):
-        #         self.ui.lePretrainedPath.setText(file_path)
-        #     else:
-        #         self.config.read_config()
-        #         self.config.state.model_path = None
-        #         self.config.save_config()
 
         self.ui.cbTrainFromScratch.stateChanged.connect(self.on_train_from_scratch_checkbox_clicked)
         self.ui.btnBrowsePretrained.clicked.connect(self.btnBrowsePretrained_clicked)
@@ -114,6 +107,9 @@ class MainWindow(QMainWindow):
         self.ui.StopExporting_btn.clicked.connect(self.on_StopExporting_btn)
 
         self.ui.btnBrowseCalib.clicked.connect(self.btnBrowseCalibration_clicked)
+
+        self.export_widget = ExportTableWidget(self.ui.tbEngineModels, self.ui.btnRefreshEngine)
+
         # ----------------- End Export ---------------------
 
         # ------------------ trained models --------------------
@@ -261,7 +257,6 @@ class MainWindow(QMainWindow):
             self.trained_models_ctrl = TrainedModelsController(self.ui.tbTrainedModels, sessions_root)
             self.trained_models_ctrl.refresh()
 
-
 # -------------- End trained models --------------------
 
 # ----------------- Export -------------------------
@@ -280,7 +275,6 @@ class MainWindow(QMainWindow):
 
     def comboPrecision_index_changed(self, index):
         if index == 2:
-            print("DEBUG: combo index ->", index, " text ->", self.ui.comboPrecision.currentText())
             self.ui.groupInt8.setVisible(True)
             self.ui.groupInt8.setEnabled(True)
             self.ui.btnBrowseCalib.setEnabled(True)
@@ -320,6 +314,8 @@ class MainWindow(QMainWindow):
 
 
     def on_StartExporting_btn(self):
+        model_path = self.ui.lineModelPath.text()
+        save_dir = self.ui.lineOutputDir.text()
         self.ui.comboPrecision.setEnabled(False)
         self.ui.labelPrecision.setEnabled(False)
         self.ui.groupInt8.setEnabled(False)
@@ -329,10 +325,9 @@ class MainWindow(QMainWindow):
         self.ui.btnStartTraining.setEnabled(False)
         self.ui.btnStopTraining.setEnabled(False)
         try:
-            self._append_term("Exporting model to engine format...\n")
-            model_path = self.ui.lineModelPath.text()
-            save_dir = self.ui.lineOutputDir.text()
-
+            # log
+            logger.info("----------------------- START EXPORTING -----------------------")
+            self._append_term("Exporting model to engine format...\n")            
             self.export_thread = ExportThread(
                 model_path=model_path,
                 save_dir=save_dir,
@@ -381,6 +376,29 @@ class MainWindow(QMainWindow):
         self.ui.btnStopTraining.setEnabled(True)
         if success:
             self._append_term(f"Model exported successfully ✅\nPath: {message}\n")
+
+            # path
+            engine_name = os.path.basename(self.ui.lineModelPath.text()).replace(".pt", ".engine")
+            export_path = os.path.join(self.ui.lineOutputDir.text(), engine_name)
+
+            # batch size
+            if self.ui.checkBoxAuto.isChecked():
+                batch_size = -1
+            else:
+                batch_size = self.ui.batch_size_sb.value()
+
+            # half & int8 flag
+            if self.ui.comboPrecision.currentText() == 'FP16':
+                half_flag = True
+                int8_flag = False
+            elif self.ui.comboPrecision.currentText() == 'INT8':
+                int8_flag = True
+                half_flag = False
+            else:
+                int8_flag = False
+                half_flag = False
+
+            append_export_record(export_path, batch_size, half_flag, int8_flag)
         else:
             self._append_term(f"Export failed / stopped: {message}\n", error=True)
 
@@ -443,11 +461,17 @@ class MainWindow(QMainWindow):
     def on_click_start_training(self):
         """Slot for Start Training button."""
         # make folder and save yaml file
+        # log
+        logger.info("----------------------- START TRAINING -----------------------")
+        logger.info(f"Training started with config: {self.config.state.training_mode.value}")
+
         self.ui.lb_start_traianing.clear()
 
         if not (self.ds and self.yml and self.model):
             self.ui.lb_start_traianing.setStyleSheet("color: red;")
-            self.ui.lb_start_traianing.setText("Please upload all required files before starting training! ⚠")
+            self.ui.lb_start_traianing.setText("Please upload all required files before training! ⚠")
+            # log
+            logger.warning("Start training clicked but required files missing (ds/yml/model).")
             return
 
         train_log_dir = Path(self.config.state.log_path)
@@ -487,6 +511,8 @@ class MainWindow(QMainWindow):
         cmds = build_yolo_train_cmds()
         if not cmds:
             self.ui.pteLogs._append_term("No train command generated.\n", error=True)
+            # log
+            logger.error("No train commands were generated by build_yolo_train_cmds().")
             return
 
         self.ui.pteLogs.clear()
@@ -516,6 +542,8 @@ class MainWindow(QMainWindow):
             return
 
         cmd = self._train_cmd_queue.pop(0)
+        # log
+        logger.info(f"Starting train command: {cmd}")
 
         self._append_term(f"\n---------------- cmd ----------------\n{cmd}\n\n")
 
@@ -536,6 +564,9 @@ class MainWindow(QMainWindow):
     def _on_train_finished(self, exit_code:int, exit_status):
         """When one command finishes, run next or finalize."""
         if exit_code == 0:
+            # log
+            logger.info("Training completed successfully.")
+
             self._append_term("\n--- Job finished successfully ---\n")
 
             weight_folder = os.path.join(self.config.state.session_path, "runs/weights/best.pt")
@@ -545,6 +576,9 @@ class MainWindow(QMainWindow):
 
             QTimer.singleShot(300, self._start_next_train_cmd)
         else:
+            # log
+            logger.error(f"Training failed: {exit_code}")
+
             self._append_term(f"\n*** Job failed (code {exit_code}) ***\n", error=True)
             self._train_cmd_queue.clear()
             self.ui.StopExporting_btn.setEnabled(True)
@@ -577,6 +611,8 @@ class MainWindow(QMainWindow):
         p = getattr(self, "_train_proc", None)
         if p and p.state() == QProcess.Running:
             self._append_term("\nStopping training...\n")
+            # log
+            logger.warning("User requested stop for training process.")
             p.terminate()
             QTimer.singleShot(3000, p.kill)
 

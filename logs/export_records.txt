@@ -1,0 +1,6 @@
+export_path,export_date_iso,batch_size,half_flag,int8_flag
+/home/other/Downloads/sep20-v8mbest.pt,2025-11-02T12:42:57.033323+00:00,8,1,1
+/mnt/3462F1F262F1B8A6/sabaghan/fine_tuner/train_log/2025-10-28_12-07-00/exports/last.engine,2025-11-02T10:30:19.879383+00:00,4,0,0
+/mnt/3462F1F262F1B8A6/sabaghan/fine_tuner/train_log/2025-10-28_12-07-00/exports/best.engine,2025-11-02T10:30:19.879383+00:00,4,0,1
+/mnt/3462F1F262F1B8A6/sabaghan/fine_tuner/train_log/2025-10-28_11-19-20/exports/last.engine,2025-11-02T12:42:57.033323+00:00,-1,1,0
+/mnt/3462F1F262F1B8A6/sabaghan/fine_tuner/train_log/2025-11-03_08-46-46/exports/best.engine,2025-11-03T05:21:11.344839+00:00,-1,0,0

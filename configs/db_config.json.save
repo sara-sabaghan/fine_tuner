@@ -1,0 +1,8 @@
+{
+    "host": "127.0.0.1",
+    "user": "root",
+    "password": "1234",
+    "schema": "export_db",
+    "table": "models",
+    "row": 5
+	}

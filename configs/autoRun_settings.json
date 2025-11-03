@@ -1,0 +1,25 @@
+{
+    "key": "base",
+    "training_mode": "pre_train",
+    "fine_tuning_mode": "feature_extract",
+    "yolo_size": "s",
+    "default_dataset_dir": "./default_data/dataset",
+    "default_train_log_dir": "/mnt/3462F1F262F1B8A6/sabaghan/fine_tuner/train_log",
+    "default_yaml_path": "./default_data/dataset.yaml",
+    "default_model_dir": "./default_data/best.pt",
+    "training_config": {
+        "epochs1": 5,
+        "epochs2": 2,
+        "batch_size1": 4,
+        "batch_size2": 4,
+        "lr1": 0.001,
+        "lr2": 0.001,
+        "freeze": 10
+    },
+    "default_model_path_to_export": "./default_data/best.pt",
+    "default_output_dir_to_save_export": "./default_data",
+    "dynamic": true,
+    "export_batch_size": 4,
+    "precision": "FP32",
+    "calibration_folder_path": "./default_data/calibration.yaml"
+}

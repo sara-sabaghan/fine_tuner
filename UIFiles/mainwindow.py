@@ -21,8 +21,8 @@ from PySide6.QtWidgets import (QAbstractSpinBox, QApplication, QCheckBox, QCombo
     QListWidget, QListWidgetItem, QMainWindow, QMenuBar,
     QPushButton, QRadioButton, QSizePolicy, QSpacerItem,
     QSpinBox, QStatusBar, QTabWidget, QTableView,
-    QTextBrowser, QTextEdit, QToolButton, QVBoxLayout,
-    QWidget)
+    QTableWidget, QTableWidgetItem, QTextBrowser, QTextEdit,
+    QToolButton, QVBoxLayout, QWidget)
 import assets_rc
 
 class Ui_MainWindow(object):
@@ -55,21 +55,6 @@ class Ui_MainWindow(object):
         self.horizontalLayout_14 = QHBoxLayout(self.topFrame)
         self.horizontalLayout_14.setObjectName(u"horizontalLayout_14")
         self.horizontalLayout_14.setContentsMargins(-1, 6, -1, 6)
-        self.menu_btn = QPushButton(self.topFrame)
-        self.menu_btn.setObjectName(u"menu_btn")
-        sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Minimum)
-        sizePolicy1.setHorizontalStretch(0)
-        sizePolicy1.setVerticalStretch(0)
-        sizePolicy1.setHeightForWidth(self.menu_btn.sizePolicy().hasHeightForWidth())
-        self.menu_btn.setSizePolicy(sizePolicy1)
-        self.menu_btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
-        icon = QIcon()
-        icon.addFile(u":/icons/icons/open_menus_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.menu_btn.setIcon(icon)
-        self.menu_btn.setIconSize(QSize(40, 40))
-
-        self.horizontalLayout_14.addWidget(self.menu_btn)
-
         self.horizontalSpacer = QSpacerItem(40, 20, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
 
         self.horizontalLayout_14.addItem(self.horizontalSpacer)
@@ -99,13 +84,16 @@ class Ui_MainWindow(object):
 
         self.help_btn = QPushButton(self.topFrame)
         self.help_btn.setObjectName(u"help_btn")
+        sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Minimum)
+        sizePolicy1.setHorizontalStretch(0)
+        sizePolicy1.setVerticalStretch(0)
         sizePolicy1.setHeightForWidth(self.help_btn.sizePolicy().hasHeightForWidth())
         self.help_btn.setSizePolicy(sizePolicy1)
         self.help_btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.help_btn.setStyleSheet(u"border: 0px;")
-        icon1 = QIcon()
-        icon1.addFile(u":/icons/icons/help_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.help_btn.setIcon(icon1)
+        icon = QIcon()
+        icon.addFile(u":/icons/icons/help_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.help_btn.setIcon(icon)
         self.help_btn.setIconSize(QSize(22, 22))
 
         self.horizontalLayout_14.addWidget(self.help_btn)
@@ -116,9 +104,9 @@ class Ui_MainWindow(object):
         self.minimize_btn.setSizePolicy(sizePolicy1)
         self.minimize_btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.minimize_btn.setStyleSheet(u"border: 0px;")
-        icon2 = QIcon()
-        icon2.addFile(u":/icons/icons/minus_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.minimize_btn.setIcon(icon2)
+        icon1 = QIcon()
+        icon1.addFile(u":/icons/icons/minus_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.minimize_btn.setIcon(icon1)
         self.minimize_btn.setIconSize(QSize(20, 20))
 
         self.horizontalLayout_14.addWidget(self.minimize_btn)
@@ -129,9 +117,9 @@ class Ui_MainWindow(object):
         self.maximize_btn.setSizePolicy(sizePolicy1)
         self.maximize_btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.maximize_btn.setStyleSheet(u"border: 0px;")
-        icon3 = QIcon()
-        icon3.addFile(u":/icons/icons/maximize_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.maximize_btn.setIcon(icon3)
+        icon2 = QIcon()
+        icon2.addFile(u":/icons/icons/maximize_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.maximize_btn.setIcon(icon2)
         self.maximize_btn.setIconSize(QSize(25, 25))
 
         self.horizontalLayout_14.addWidget(self.maximize_btn)
@@ -142,9 +130,9 @@ class Ui_MainWindow(object):
         self.close_btn.setSizePolicy(sizePolicy1)
         self.close_btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.close_btn.setStyleSheet(u"border: 0px;")
-        icon4 = QIcon()
-        icon4.addFile(u":/icons/icons/close_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-        self.close_btn.setIcon(icon4)
+        icon3 = QIcon()
+        icon3.addFile(u":/icons/icons/close_icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.close_btn.setIcon(icon3)
         self.close_btn.setIconSize(QSize(18, 18))
 
         self.horizontalLayout_14.addWidget(self.close_btn)
@@ -890,10 +878,6 @@ class Ui_MainWindow(object):
 
         self.verticalLayout_3.addWidget(self.groupInt8)
 
-        self.verticalSpacer_7 = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
-
-        self.verticalLayout_3.addItem(self.verticalSpacer_7)
-
         self.horizontalLayout_2 = QHBoxLayout()
         self.horizontalLayout_2.setObjectName(u"horizontalLayout_2")
         self.horizontalSpacer_5 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
@@ -922,6 +906,7 @@ class Ui_MainWindow(object):
 
         self.StopExporting_btn = QPushButton(self.widget)
         self.StopExporting_btn.setObjectName(u"StopExporting_btn")
+        self.StopExporting_btn.setMinimumSize(QSize(119, 0))
         self.StopExporting_btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
 
         self.horizontalLayout_8.addWidget(self.StopExporting_btn)
@@ -929,9 +914,56 @@ class Ui_MainWindow(object):
 
         self.verticalLayout_3.addLayout(self.horizontalLayout_8)
 
-        self.verticalSpacer_5 = QSpacerItem(20, 20, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
+        self.line = QFrame(self.widget)
+        self.line.setObjectName(u"line")
+        self.line.setFrameShape(QFrame.Shape.HLine)
+        self.line.setFrameShadow(QFrame.Shadow.Sunken)
 
-        self.verticalLayout_3.addItem(self.verticalSpacer_5)
+        self.verticalLayout_3.addWidget(self.line)
+
+        self.horizontalLayout_6 = QHBoxLayout()
+        self.horizontalLayout_6.setObjectName(u"horizontalLayout_6")
+        self.label_3 = QLabel(self.widget)
+        self.label_3.setObjectName(u"label_3")
+        self.label_3.setMinimumSize(QSize(130, 0))
+        self.label_3.setStyleSheet(u"font: 14pt \"Ubuntu\";")
+
+        self.horizontalLayout_6.addWidget(self.label_3)
+
+        self.horizontalSpacer_9 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+
+        self.horizontalLayout_6.addItem(self.horizontalSpacer_9)
+
+        self.btnRefreshEngine = QPushButton(self.widget)
+        self.btnRefreshEngine.setObjectName(u"btnRefreshEngine")
+        self.btnRefreshEngine.setMinimumSize(QSize(22, 22))
+        self.btnRefreshEngine.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.btnRefreshEngine.setStyleSheet(u"QPushButton {\n"
+"	background-color: rgb(238, 238, 236);\n"
+"    border-radius: 11px; \n"
+"}\n"
+"")
+        icon4 = QIcon()
+        icon4.addFile(u":/icons/icons/refresh-cw-alt-svgrepo-com.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.btnRefreshEngine.setIcon(icon4)
+
+        self.horizontalLayout_6.addWidget(self.btnRefreshEngine)
+
+
+        self.verticalLayout_3.addLayout(self.horizontalLayout_6)
+
+        self.tbEngineModels = QTableWidget(self.widget)
+        if (self.tbEngineModels.columnCount() < 6):
+            self.tbEngineModels.setColumnCount(6)
+        self.tbEngineModels.setObjectName(u"tbEngineModels")
+        self.tbEngineModels.setColumnCount(6)
+        self.tbEngineModels.horizontalHeader().setCascadingSectionResizes(True)
+        self.tbEngineModels.horizontalHeader().setMinimumSectionSize(110)
+        self.tbEngineModels.horizontalHeader().setDefaultSectionSize(120)
+        self.tbEngineModels.verticalHeader().setCascadingSectionResizes(True)
+        self.tbEngineModels.verticalHeader().setDefaultSectionSize(40)
+
+        self.verticalLayout_3.addWidget(self.tbEngineModels)
 
 
         self.verticalLayout_2.addWidget(self.widget)
@@ -984,7 +1016,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.tabPanel.setCurrentIndex(0)
+        self.tabPanel.setCurrentIndex(5)
 
 
         QMetaObject.connectSlotsByName(MainWindow)
@@ -992,7 +1024,6 @@ class Ui_MainWindow(object):
 
     def retranslateUi(self, MainWindow):
         MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"MainWindow", None))
-        self.menu_btn.setText("")
         self.label_6.setText(QCoreApplication.translate("MainWindow", u"YOLO Fine-Tuning Studio", None))
         self.help_btn.setText("")
         self.minimize_btn.setText("")
@@ -1084,6 +1115,8 @@ class Ui_MainWindow(object):
         self.lineCalibFolder.setPlaceholderText(QCoreApplication.translate("MainWindow", u"Select a folder with representative .jpg/.png images", None))
         self.StartExporting_btn.setText(QCoreApplication.translate("MainWindow", u"Start Exporting", None))
         self.StopExporting_btn.setText(QCoreApplication.translate("MainWindow", u"Stop Exporting", None))
+        self.label_3.setText(QCoreApplication.translate("MainWindow", u"Engine Models", None))
+        self.btnRefreshEngine.setText("")
         self.tabPanel.setTabText(self.tabPanel.indexOf(self.tabExport), QCoreApplication.translate("MainWindow", u"Export", None))
         self.gbConsole.setTitle(QCoreApplication.translate("MainWindow", u"Training Terminal", None))
         self.pteLogs.setPlaceholderText(QCoreApplication.translate("MainWindow", u"Logs will appear here\u2026", None))

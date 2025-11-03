@@ -205,7 +205,6 @@ class TrainedModelsTableModel(QAbstractTableModel):
                     size = ""
                     date_trained = ""
             else:
-                # اگر weight پیدا نشد، می‌تونیم از timestamp پوشه session استفاده کنیم
                 try:
                     st = os.stat(session_path)
                     date_trained = format_datetime(st.st_mtime)
